@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<head>
+    <title></title>
+</head>
+<body>
+
+    <input id="num1" value="5">
+    <input id="num2" value="4">
+    <button onclick="resultfunction()">Add</button>
+
+    <p id="result">Result</p>
+
+    <script>
+        var box1= document.getElementById("num1")
+        var box2= document.getElementById("num2")
+
+        var result=document.getElementById("result")
+
+        function resultfunction()
+        {
+            var box1value=Number(box1.value)
+            var box2value=Number(box2.value)
+        
+            var total=box1value+box2value
+
+            result.textContent=total
+        }
+
+    </script> 
+
+    <h1>Guess the number</h1>
+    <input id="guessnumber">
+    <button onclick="check()">check</button>
+    <p id="result">You're wrong/right</p>
+    <p id="score">score:10</p>
+    <script>
+        var guessnumber=document.getElementById("guessnumber")
+        var result=document.getElementById("result")
+        var randomNumber=Math.floor(Math.random()*10)+1
+        var score=document.getElementById("score")
+
+        var totalscore=10
+        function check()
+        {
+            var enterednumber= guessnumber.value
+            if(randomNumber==enterednumber)
+            {
+                console.log("Right")
+                result.textContent="Right"
+                alert("YOU WON...")
+            }
+            else{
+                totalscore=totalscore-1
+                score.textContent="score:"+totalscore
+                result.textContent="wrong"
+            }
+        }
+
+    </script>
+
+    <style>
+        div{
+            background-color: black;
+            height: 100px;
+            width: 100px;
+        }
+    </style>
+    <div id="box"></div>
+    <button onclick="change()">change</button>
+    <script>
+        var box= document.getElementById("box")
+
+        function change(){
+            box.style.backgroundColor="red"
+        }
+    </script>
+
+    <h1 id="result">Name</h1>
+    <button onclick="update(event)">Jhon</button>
+    <button onclick="update(event)">michel</button>
+    <button onclick="update(event)">kumar</button>
+    <script>
+        var h1= document.getElementById("result")
+
+        function update(event){
+            h1.textContent= event.target.textContent
+        }
+    </script>
+
+    <h1 id="one" onclick="deleteitem()">one</h1>
+    <script>
+        var h1= document.getElementById("one")
+
+        function deleteitem()
+        {
+            h1.remove()
+        }
+    </script>
+</body>
+</html>
